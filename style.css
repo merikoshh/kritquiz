@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,#572398,transparent 65%),linear-gradient(145deg,#281049,#170829);background-attachment:fixed;color:white;font:600 18px/1.4 "Segoe UI",Arial,sans-serif;display:flex;min-height:100vh;min-height:100dvh;text-align:center;overflow-wrap:anywhere}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(#ffffff17 1px,transparent 1.5px) 0 0/26px 26px;pointer-events:none;mask-image:linear-gradient(90deg,black,transparent 42%,black)}
+main{position:relative;width:min(1240px,94%);margin:auto;padding:26px 0}
+section,h2{background:#301354;border:1px solid #ffffff24;border-radius:26px;box-shadow:0 12px 32px #12032045;padding:clamp(18px,4vw,48px);margin:22px auto;white-space:pre-wrap}
+section{max-width:800px}
+.home{background:none;border:none;box-shadow:none;padding:0}
+h1{font-size:clamp(34px,5.6vw,66px);letter-spacing:-.04em;line-height:1.1;margin:32px 0 14px;font-weight:900}
+.home p{color:#e1cffd;font-size:23px;margin:0 0 40px}
+.art{position:relative;width:240px;height:150px;margin:auto}
+i{position:absolute;left:65px;top:12px;width:110px;height:134px;border-radius:22px;background:linear-gradient(145deg,#fff,#e5d6ff);box-shadow:0 6px #ab8de6,0 16px 24px #18063155;transform:rotate(5deg)}
+i:first-child{transform:translate(-51px,13px) rotate(-21deg) scale(.84);background:#29c5ed;box-shadow:0 6px #1681dc}
+i:nth-child(2){transform:translate(52px,9px) rotate(24deg) scale(.85);background:#ff7199;box-shadow:0 6px #da3873}
+i:last-of-type:after{content:"?";font:bold 104px/1.27 Arial;color:#7331ca}
+.art b{position:absolute;color:#ffdb50;font-size:44px;left:2px;top:-9px}
+.art b:last-child{left:auto;right:0;top:2px;font-size:32px}
+button{border:0;color:white;cursor:pointer;background:#593782;border-radius:16px;font:700 18px/1.35 "Segoe UI",Arial,sans-serif;padding:16px 22px;box-shadow:inset 0 -5px #0003,0 6px 12px #14092840;transition:transform .15s,filter .15s;overflow-wrap:anywhere}
+button:enabled:hover{filter:brightness(1.12);transform:translateY(-2px)}
+button:enabled:active{transform:translateY(3px) scale(.98)}
+.primary{background:#ffda50;color:#321447;padding:16px 38px;box-shadow:inset 0 -5px #efa62b,0 8px 20px #15062e66}
+.home .primary{font-size:23px;min-width:min(290px,100%);padding-block:19px}
+.primary:disabled{opacity:.45}
+header,footer,.stats p{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header button{padding:10px 14px}
+header span:first-of-type,.pop{color:#ffdb55}
+.track{background:#100521;border-radius:20px;margin:18px 0;overflow:hidden}
+.track div{height:10px;background:#54edc2;transition:width .4s}
+h2{font-size:clamp(21px,2.2vw,31px);display:grid;place-items:center;min-height:23vh}
+.answers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.answers button{min-height:26vh;white-space:pre-wrap;padding:18px 12px;font-size:clamp(17px,1.45vw,22px);text-shadow:0 1px 3px #0004}
+.answers button:nth-child(1){background:#176ecb}
+.answers button:nth-child(2){background:#008464}
+.answers button:nth-child(3){background:#cb560a}
+.answers button:nth-child(4){background:#cf3457}
+.answers button:nth-child(5){background:#8640ca}
+.yes{background:#008b50!important;outline:3px solid #75ffc1}
+.no{background:#cc183c!important;outline:3px solid #ff8595}
+.yes:before{content:"✓  "}
+.no:before{content:"✕  "}
+.dim{filter:grayscale(.8) brightness(.7)}
+[role=status]{font-size:24px;margin:18px 0}
+footer{justify-content:center}
+section h2{min-height:0;padding:12px;color:#66f5cb}
+.stats p{text-align:left;border-bottom:1px solid #ffffff22;padding-bottom:10px}
+article,.home{animation:enter .28s ease-out}
+.pop{animation:pop .65s}
+.shake{animation:shake .3s}
+em{position:fixed;top:-17px;width:8px;height:14px;animation:rain 1.2s linear;pointer-events:none}
+@keyframes rain{to{transform:translateY(106vh) rotate(580deg)}}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}}
+@keyframes pop{50%{transform:scale(1.28)}}
+@keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+@media(max-width:900px){
+main{padding:12px 0}
+header{font-size:14px;gap:5px}
+header button{padding:7px}
+.answers{grid-template-columns:1fr;gap:9px}
+.answers button{min-height:62px;padding:14px}
+h2{min-height:110px;margin:14px auto;font-size:19px}
+.track{margin:10px 0}
+footer button{width:100%}
+[role=status]{margin:10px}
+}
