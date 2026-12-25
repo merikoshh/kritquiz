@@ -1,4 +1,4 @@
-const db=JSON.parse(document.querySelector('#data').textContent),main=document.querySelector('main'),key='kriterial-300-v1'
+const db=JSON.parse(document.querySelector('#data').textContent),main=document.querySelector('main'),key='kriterial-30-v1'
 let s,ctx,sound=true
 try{s=JSON.parse(localStorage.getItem(key));sound=s?.sound??true}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify({...s,sound}))}catch{}}
@@ -19,7 +19,7 @@ function shuffle(){
  for(let i=4;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a
 }
-function begin(ids=db.map(q=>q.id)){
+function begin(ids){
  s={ids,order:ids.map(shuffle),answers:[],i:0,score:0,right:0,wrong:0,run:0,best:0}
  save();play()
 }
@@ -33,10 +33,16 @@ function action(label,fn,cls=''){
  main.querySelector('footer').append(b)
  return b
 }
+function partOfQuiz(){return Math.floor((s.ids[0]-1)/30)}
+function startPart(k){begin(db.slice(k*30,k*30+30).map(q=>q.id))}
+function parts(){
+ screen('<section><h1>Бөлімді таңдаңыз</h1><footer></footer></section>')
+ for(let k=0;k<10;k++)action((k+1)+'-бөлім · '+(30*k+1)+'–'+(30*k+30),()=>startPart(k))
+}
 function home(){
  screen('<section class="home"><div class="art" aria-hidden="true"><i></i><i></i><i></i><b>✦</b><b>✦</b></div><h1>Критериалды бағалау</h1><p>300 сұрақ</p><footer></footer></section>')
- if(s){action('Жалғастыру',play,'primary');action('Қайта бастау',()=>begin())}
- else action('Куизді бастау',()=>begin(),'primary')
+ if(s){action('Жалғастыру',play,'primary');action('Бөлімді таңдау',parts)}
+ else action('Куизді бастау',parts,'primary')
 }
 function play(){
  const {i,ids,answers}=s,n=ids.length
@@ -90,7 +96,9 @@ function results(){
  screen('<section><h1>Куиз аяқталды!</h1><h2>'+ +(100*s.right/n).toFixed(2)+'%</h2><div class="stats">'+
  ['Жалпы сұрақ саны','Дұрыс жауаптар','Қате жауаптар','Жалпы ұпай','Ең ұзақ дұрыс жауаптар қатары'].map((l,i)=>'<p>'+l+' <b>'+[n,s.right,s.wrong,s.score+' / '+n*100,s.best][i]+'</b></p>').join('')+'</div><footer></footer></section>')
  action('Қателерді қайталау',()=>begin(s.ids.filter((id,i)=>s.answers[i]!==db[id-1].correctIndex)),'primary').disabled=!s.wrong
- action('Жауаптарды қарау',review);action('Қайта бастау',()=>begin())
+ action('Жауаптарды қарау',review);action('Қайта бастау',()=>startPart(partOfQuiz()))
+ if(partOfQuiz()<9)action('Келесі бөлім',()=>startPart(partOfQuiz()+1),'primary')
+ action('Бөлімді таңдау',parts)
 }
 function review(){
  screen('<footer></footer>')
